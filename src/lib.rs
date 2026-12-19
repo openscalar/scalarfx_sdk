@@ -11,7 +11,7 @@
 //! use scalarfx_sdk::{BookFilter, Client};
 //!
 //! // One client per API key; clone + pin a slot per broker account.
-//! let client = Client::new("http://127.0.0.1:1337", "your-api-key")?;
+//! let client = Client::new("https://scalarfx.xyz", "your-api-key")?;
 //! let deriv = client.clone().with_slot(3);
 //!
 //! let positions = deriv.positions(&BookFilter::default()).await?;

@@ -68,7 +68,7 @@ fn client_for(app_url: &str) -> Client {
 #[test]
 fn new_validates_key_and_url() {
     assert!(matches!(
-        Client::new("http://127.0.0.1:1337", ""),
+        Client::new("https://scalarfx.xyz", ""),
         Err(SdkError::Config(_))
     ));
     assert!(matches!(
@@ -76,7 +76,7 @@ fn new_validates_key_and_url() {
         Err(SdkError::Config(_))
     ));
     // Trailing slash trimmed; no slot pinned by default.
-    let c = Client::new("http://127.0.0.1:1337/", "k").unwrap();
+    let c = Client::new("https://scalarfx.xyz/", "k").unwrap();
     assert_eq!(c.slot(), None);
     assert_eq!(c.with_slot(2).slot(), Some(2));
 }

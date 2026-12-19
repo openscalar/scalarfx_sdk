@@ -76,7 +76,7 @@ use scalarfx_sdk::{BookFilter, Client, MarketOrderRequest};
 #[tokio::main]
 async fn main() -> Result<(), scalarfx_sdk::SdkError> {
     // One client per API key.
-    let client = Client::new("http://127.0.0.1:1337", "your-api-key")?;
+    let client = Client::new("https://scalarfx.xyz", "your-api-key")?;
 
     let acct = client.account().await?;
     println!("balance {:.2} {} (demo: {})", acct.balance, acct.currency, acct.is_demo);
@@ -122,7 +122,7 @@ Bootstrap flow:
 ```rust
 use scalarfx_sdk::{AddBrokerRequest, Client};
 
-let client = Client::new("http://127.0.0.1:1337", "your-api-key")?;
+let client = Client::new("https://scalarfx.xyz", "your-api-key")?;
 
 // Works even with zero broker accounts registered.
 let mine = client.my_broker_accounts().await?;
@@ -452,7 +452,7 @@ account → symbol pick → quote → open → close-all → verify empty → on
 batch — across every slot you name:
 
 ```sh
-SCALARFX_URL=http://127.0.0.1:1337 \
+SCALARFX_URL=https://scalarfx.xyz \
 SCALARFX_API_KEY="$(cat ~/.scalarfx/api-key)" \
 SCALARFX_SLOTS=1,2 \
 cargo run --example sdk_tour

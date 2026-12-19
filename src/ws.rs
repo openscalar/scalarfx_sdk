@@ -12,7 +12,7 @@
 //! # async fn demo() -> Result<(), scalarfx_sdk::SdkError> {
 //! use scalarfx_sdk::Client;
 //!
-//! let client = Client::new("http://127.0.0.1:1337", "your-api-key")?
+//! let client = Client::new("https://scalarfx.xyz", "your-api-key")?
 //!     .with_slot(3);
 //! let mut ticks = client.tick_stream(&["BTCUSD"]).await?;
 //! while let Some(batch) = ticks.next_batch().await? {

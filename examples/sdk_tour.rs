@@ -1,7 +1,7 @@
 //! Live SDK tour: exercise the full client against a running scalarfxd.
 //!
 //! Environment:
-//!   SCALARFX_URL       base URL (default http://127.0.0.1:1337)
+//!   SCALARFX_URL       base URL (default https://scalarfx.xyz)
 //!   SCALARFX_API_KEY   API key of the user to tour (required)
 //!   SCALARFX_SLOTS     comma-separated broker slots (default "1,2,3")
 //!
@@ -29,7 +29,7 @@ async fn wait_until_empty(client: &Client) -> Result<usize, SdkError> {
 
 #[tokio::main]
 async fn main() -> Result<(), SdkError> {
-    let url = std::env::var("SCALARFX_URL").unwrap_or_else(|_| "http://127.0.0.1:1337".to_string());
+    let url = std::env::var("SCALARFX_URL").unwrap_or_else(|_| "https://scalarfx.xyz".to_string());
     let api_key = std::env::var("SCALARFX_API_KEY")
         .map_err(|_| SdkError::Config("SCALARFX_API_KEY is required".into()))?;
     let slots: Vec<i32> = std::env::var("SCALARFX_SLOTS")
