@@ -1,0 +1,23 @@
+[package]
+name = "scalarfx_sdk"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/openscalar/scalarfx_sdk"
+description = "Typed REST client SDK for the scalarfx MetaTrader 5 core-node API"
+
+[dependencies]
+scalarfx_api = "0.1.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# Live streaming over WebSocket (ticks / book).
+tokio = { version = "1", features = ["time"] }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+
+[dev-dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util"] }
